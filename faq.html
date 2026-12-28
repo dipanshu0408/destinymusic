@@ -1,0 +1,121 @@
+<!doctype html>
+<html data-site="proxy" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<title>Destiny Music FAQ</title>
+		<meta name="description" content="Answers about adding Destiny Music to Discord, playing songs, DJ mode, autoplay, the dashboard, Premium and your data." />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#160f24" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+		/>
+		<link rel="stylesheet" href="/site.css" />
+		<script type="module" src="/site-page.js"></script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the content</a>
+		<header id="site-header" class="masthead">
+			<a class="brand" href="/welcome"><img src="/logo.svg" alt="" width="32" height="32" /><span>Destiny Music</span></a>
+		</header>
+
+		<main id="main" class="page">
+			<section class="page-hero" aria-labelledby="faq-title">
+				<h1 id="faq-title">Questions and answers</h1>
+				<p>Can't find yours? Reach us at <span data-site="contact"></span>.</p>
+			</section>
+			<section class="faq-group" aria-labelledby="faq-start">
+				<h2 id="faq-start">Getting started</h2>
+				<div class="faq-list">
+					<details>
+						<summary>How do I add Destiny to my server?</summary>
+						<p>Press <strong>Add to Discord</strong> on the home page, pick your server and approve. You need the Manage Server permission in that server.</p>
+					</details>
+					<details>
+						<summary>How do I play a song?</summary>
+						<p>Join a voice channel, then type <code>/play</code> with a song name or a link. Or log in on this website, open your server and press <strong>Play in Discord</strong> next to any song.</p>
+					</details>
+					<details>
+						<summary>Which links work?</summary>
+						<p>YouTube, YouTube Music, Spotify, Apple Music, Deezer and SoundCloud, songs and playlists. Spotify, Apple Music and Deezer songs are matched to the same songs on YouTube Music, because those services don't allow playing their audio in other apps.</p>
+					</details>
+					<details>
+						<summary>Is there a prefix as well as slash commands?</summary>
+						<p>Yes. Every command also works with the server's prefix, for example <code>!play</code>. Server managers can change the prefix in the dashboard's server settings.</p>
+					</details>
+					<details>
+						<summary>Can I type commands without the prefix?</summary>
+						<p>With Premium, yes. A Premium server can pick one music channel with <code>/noprefix set</code>, where everyone can type <code>play believer</code> or <code>skip</code> with no prefix; other messages there are left alone. People with Personal Premium can skip the prefix in every server.</p>
+					</details>
+				</div>
+			</section>
+			<section class="faq-group" aria-labelledby="faq-playing">
+				<h2 id="faq-playing">Playing music</h2>
+				<div class="faq-list">
+					<details>
+						<summary>Who can control the music?</summary>
+						<p>Everyone in the server can add songs, pause, skip, go back, change the volume and remove the songs they added. Server managers can also stop the music, clear and reorder the queue and change settings.</p>
+					</details>
+					<details>
+						<summary>What does DJ mode do?</summary>
+						<p>With <code>/dj</code> a server picks DJ roles. While DJ mode is on, only members with a DJ role (and managers) can skip, go back, change the volume, shuffle, remove songs or change autoplay, in Discord and on the dashboard. Everyone can still add songs.</p>
+					</details>
+					<details>
+						<summary>Why won't a song play?</summary>
+						<ul><li>Make sure you're in a voice channel the bot can see, join and speak in.</li><li>Some videos are blocked in some countries, age-restricted or private.</li><li>The server's music rules may block it: too long, a live stream, or a blocked word.</li><li>Check the <a href="/status">status page</a> in case music is down.</li></ul>
+					</details>
+					<details>
+						<summary>Why does the bot leave the voice channel?</summary>
+						<p>It leaves when the queue ends and nobody is listening, to save resources. Premium servers can turn on 24/7 mode with <code>/247</code> to keep it in the channel.</p>
+					</details>
+					<details>
+						<summary>What is autoplay?</summary>
+						<p>When the queue runs out, autoplay keeps the music going in the mode you pick: Similar songs, Same artist, Discover new or a mood. It skips songs played lately and songs people skipped, and prefers songs listeners liked. It's a Premium feature: <code>/autoplay</code>.</p>
+					</details>
+				</div>
+			</section>
+			<section class="faq-group" aria-labelledby="faq-dashboard">
+				<h2 id="faq-dashboard">The dashboard</h2>
+				<div class="faq-list">
+					<details>
+						<summary>How do I log in?</summary>
+						<p>Press <strong>Log in with Discord</strong>. Destiny only sees your Discord name, picture and the servers you're in, so it can show the ones that have the bot. It can't read your messages.</p>
+					</details>
+					<details>
+						<summary>Can I listen in my browser instead of Discord?</summary>
+						<p>Yes, with Premium. Press <strong>Browser</strong> next to a song. It plays the official YouTube video or audio in your browser, on your device only.</p>
+					</details>
+					<details>
+						<summary>What is Destiny Recap?</summary>
+						<p>A summary of what you, or your whole server, played in a month: minutes, top songs and artists, busiest hours. Open it from the dashboard's Library and save it as a picture.</p>
+					</details>
+				</div>
+			</section>
+			<section class="faq-group" aria-labelledby="faq-premium">
+				<h2 id="faq-premium">Premium and your data</h2>
+				<div class="faq-list">
+					<details>
+						<summary>How do I get Premium?</summary>
+						<p>Premium isn't sold. Team Destiny hands out codes: reach us at <span data-site="contact"></span>. See <a href="/premium">Premium</a> for what it includes.</p>
+					</details>
+					<details>
+						<summary>What does Destiny store about me?</summary>
+						<p>The songs you play, your likes and playlists, and a log of commands. The <a href="/privacy">privacy policy</a> lists everything and how long it's kept.</p>
+					</details>
+					<details>
+						<summary>How do I delete my data?</summary>
+						<p>Delete your playlists and likes yourself in the dashboard. For everything else, contact <span data-site="contact"></span> and we'll remove it.</p>
+					</details>
+				</div>
+			</section>
+
+		</main>
+
+		<footer id="site-footer" class="footer"></footer>
+	</body>
+</html>

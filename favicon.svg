@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<!-- Destiny Music mark. (c) Team Destiny. All rights reserved. -->
+	<defs>
+		<linearGradient id="silver" x1="0" y1="0" x2="0.35" y2="1">
+			<stop offset="0" stop-color="#ffffff"/>
+			<stop offset="0.45" stop-color="#d4d4de"/>
+			<stop offset="0.62" stop-color="#f2f2f7"/>
+			<stop offset="1" stop-color="#9c9cab"/>
+		</linearGradient>
+	</defs>
+	<rect width="512" height="512" rx="112" fill="#211933"/>
+	<g transform="translate(25.6 25.6) scale(0.9)">
+	<g fill="url(#silver)">
+		<path fill-rule="evenodd" d="M80 72H282C400 72 468 152 468 256C468 360 400 440 282 440H80V418H110V94H80Z M164 106H276C370 106 418 172 418 256C418 340 370 406 276 406H164Z"/>
+		<path d="M268 160C212 170 184 218 184 280C184 328 198 368 222 398C210 364 208 328 212 294C218 230 238 188 268 160Z"/>
+		<path d="M292 210C246 220 222 258 222 304C222 342 234 374 256 400C248 372 248 342 252 314C258 268 272 236 292 210Z"/>
+		<path d="M312 256C280 266 264 292 264 326C264 356 274 382 292 404C286 380 286 356 290 334C296 300 302 276 312 256Z"/>
+		<path fill-rule="evenodd" d="M248 170C268 140 302 122 330 126C356 129 374 148 378 172C381 194 374 216 356 238C356 220 348 206 334 201C318 196 300 192 284 186C270 181 258 176 248 170Z M318 160a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z M300 150C318 138 344 138 364 152C346 148 322 148 300 158Z"/>
+	</g>
+	</g>
+</svg>

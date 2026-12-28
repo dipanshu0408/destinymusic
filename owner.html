@@ -1,0 +1,705 @@
+<!doctype html>
+<html data-site="proxy" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<meta name="robots" content="noindex" />
+		<title>Control Center · Destiny Music</title>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+		/>
+		<link rel="stylesheet" href="/styles.css" />
+		<script type="module" src="/owner.js"></script>
+	</head>
+	<body class="owner-body">
+		<div class="ambient ambient-owner" aria-hidden="true"></div>
+
+		<main id="denied" class="login" hidden>
+			<div class="login-card glass">
+				<img referrerpolicy="no-referrer" src="/favicon.svg" alt="" width="64" height="64" class="login-mark" />
+				<h1>Control Center</h1>
+				<p id="denied-text" class="muted">Only bot owners signed in with Discord can open this page.</p>
+				<a href="/" class="key key-primary">Go to the dashboard</a>
+			</div>
+		</main>
+
+		<div id="app" class="app" hidden>
+			<nav class="strip glass" aria-label="Control Center">
+				<a href="/" class="strip-bot">
+					<img referrerpolicy="no-referrer" id="bot-avatar" src="/favicon.svg" alt="" width="40" height="40" />
+					<span>
+						<span id="bot-name">Destiny Music</span>
+						<span class="strip-sub">Control Center</span>
+					</span>
+				</a>
+				<ul class="owner-nav" id="owner-nav">
+					<li><a href="#/live" data-view="live">Live servers</a></li>
+					<li><a href="#/overview" data-view="overview">Overview</a></li>
+					<li><a href="#/analytics" data-view="analytics">Analytics</a></li>
+					<li><a href="#/leaderboards" data-view="leaderboards">Leaderboards</a></li>
+					<li><a href="#/servers" data-view="servers">Servers</a></li>
+					<li><a href="#/users" data-view="users">Users</a></li>
+					<li><a href="#/blocked" data-view="blocked">Blocked</a></li>
+					<li><a href="#/premium" data-view="premium">Premium</a></li>
+					<li><a href="#/bot" data-view="bot">Bot control</a></li>
+					<li><a href="#/notices" data-view="notices">Status notices</a></li>
+					<li><a href="#/system" data-view="system">Shards and Lavalink</a></li>
+					<li><a href="#/logs" data-view="logs">Live log</a></li>
+					<li><a href="#/audit" data-view="audit">Audit log</a></li>
+					<li><a href="#/sessions" data-view="sessions">Sessions</a></li>
+				</ul>
+				<div class="strip-user">
+					<img referrerpolicy="no-referrer" id="user-avatar" src="/favicon.svg" alt="" width="32" height="32" />
+					<span class="strip-user-text">
+						<span id="user-name">Owner</span>
+						<a href="/" class="small">Back to dashboard</a>
+					</span>
+				</div>
+			</nav>
+
+			<main class="main">
+				<p id="maintenance-banner" class="banner" role="status" hidden>
+					Maintenance mode is on: commands are paused for everyone except owners.
+					<a href="#/bot">Turn it off</a>
+				</p>
+
+				<!-- Live servers -->
+				<section id="view-live" class="view view-wide" hidden>
+					<header class="lv-head">
+						<div>
+							<h1 tabindex="-1">Live servers</h1>
+							<p id="lv-lede" class="lede"></p>
+						</div>
+						<form id="lv-search" class="lv-search" role="search">
+							<label class="visually-hidden" for="lv-q">Search for a song to add to any server</label>
+							<input id="lv-q" type="search" placeholder="Search for a song to add to any server" autocomplete="off" maxlength="300" />
+							<button type="submit" class="key key-primary">Search</button>
+						</form>
+					</header>
+					<section id="lv-results" class="lv-results glass" aria-labelledby="lv-results-h" hidden>
+						<div class="well-head">
+							<h2 id="lv-results-h">Pick a song, then a server</h2>
+							<button type="button" id="lv-results-close" class="key key-quiet key-small">Close</button>
+						</div>
+						<ul id="lv-results-list" class="lv-list" aria-live="polite"></ul>
+					</section>
+					<div class="lv-bar">
+						<div class="lv-chips" role="group" aria-label="Show">
+							<button type="button" class="lv-chip" data-lv-filter="all" aria-pressed="true">All</button>
+							<button type="button" class="lv-chip" data-lv-filter="playing" aria-pressed="false">Playing</button>
+							<button type="button" class="lv-chip" data-lv-filter="paused" aria-pressed="false">Paused</button>
+							<button type="button" class="lv-chip" data-lv-filter="premium" aria-pressed="false">Premium</button>
+							<button type="button" class="lv-chip" data-lv-filter="idle" aria-pressed="false">Not in voice</button>
+						</div>
+						<div class="lv-bar-end">
+							<label class="lv-filter">
+								<span class="visually-hidden">Filter by server, song or person</span>
+								<input id="lv-filter" type="search" placeholder="Filter by server, song or person" autocomplete="off" />
+							</label>
+							<button type="button" id="lv-select" class="lv-chip lv-chip-reset" aria-pressed="false">Select</button>
+						</div>
+					</div>
+					<div id="lv-bulk" class="lv-bulk glass" role="region" aria-label="Selected servers" hidden>
+						<span id="lv-bulk-count" aria-live="polite">0 selected</span>
+						<button type="button" class="key key-quiet key-small" data-lv-bulk="pause">Pause</button>
+						<button type="button" class="key key-quiet key-small" data-lv-bulk="resume">Resume</button>
+						<button type="button" class="key key-quiet key-small" data-lv-bulk="stop">Stop</button>
+						<button type="button" class="key key-quiet key-small" data-lv-bulk="announce">Send announcement</button>
+						<button type="button" class="key key-quiet key-small" id="lv-bulk-all">Select all in voice</button>
+					</div>
+					<dialog id="lv-announce" class="lv-pick" aria-labelledby="lv-announce-h">
+						<form id="lv-announce-form" class="stack-form">
+							<h2 id="lv-announce-h">Announcement to the selected servers</h2>
+							<p class="lv-sub">Goes to each server's music room, song request or no-prefix channel, or its first channel the bot can write in.</p>
+							<label for="lv-announce-title">Title</label>
+							<input id="lv-announce-title" maxlength="100" placeholder="Announcement" />
+							<label for="lv-announce-message">Message</label>
+							<textarea id="lv-announce-message" rows="4" maxlength="1500" required></textarea>
+							<div class="lv-p-actions">
+								<button type="submit" class="key key-primary">Send</button>
+								<button type="button" id="lv-announce-cancel" class="key key-quiet">Cancel</button>
+							</div>
+						</form>
+					</dialog>
+					<h2 class="lv-h">In voice now</h2>
+					<ul id="lv-voice" class="lv-grid"></ul>
+					<p id="lv-voice-empty" class="lv-quiet" hidden></p>
+					<h2 id="lv-rest-h" class="lv-h">Other servers</h2>
+					<ul id="lv-rest" class="lv-servers"></ul>
+					<p id="lv-rest-empty" class="lv-quiet" hidden>No other server matches.</p>
+					<button type="button" id="lv-more" class="key key-quiet lv-more" hidden>Show more</button>
+				</section>
+
+				<dialog id="lv-panel" class="lv-panel" aria-labelledby="lv-p-name">
+					<header class="lv-p-head">
+						<span id="lv-p-logo"></span>
+						<div class="lv-p-title">
+							<h2 id="lv-p-name">Server</h2>
+							<p id="lv-p-sub" class="lv-sub"></p>
+						</div>
+						<a id="lv-p-full" class="key key-quiet key-small" href="/">Open full dashboard</a>
+						<button type="button" id="lv-p-close" class="lv-key" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+					</header>
+					<div class="lv-tabs" role="tablist" aria-label="Server panel">
+						<button type="button" role="tab" id="lv-tab-player-btn" aria-controls="lv-tab-player" aria-selected="true" data-lv-tab="player">Player</button>
+						<button type="button" role="tab" id="lv-tab-profile-btn" aria-controls="lv-tab-profile" aria-selected="false" tabindex="-1" data-lv-tab="profile">Profile</button>
+						<button type="button" role="tab" id="lv-tab-settings-btn" aria-controls="lv-tab-settings" aria-selected="false" tabindex="-1" data-lv-tab="settings">Settings</button>
+					</div>
+					<div id="lv-tab-profile" class="lv-p-pane" role="tabpanel" aria-labelledby="lv-tab-profile-btn" hidden></div>
+					<div id="lv-tab-settings" class="lv-p-pane" role="tabpanel" aria-labelledby="lv-tab-settings-btn" hidden></div>
+					<div id="lv-tab-player" class="lv-p-body" role="tabpanel" aria-labelledby="lv-tab-player-btn">
+						<div class="lv-p-main">
+							<section class="lv-p-card" aria-label="Now playing">
+								<div id="lv-p-now"></div>
+							</section>
+							<section class="lv-p-card" aria-labelledby="lv-p-add-h">
+								<h3 id="lv-p-add-h">Add a song</h3>
+								<form id="lv-p-form" class="lv-search lv-search-small" role="search">
+									<label class="visually-hidden" for="lv-p-search">Search for a song</label>
+									<input id="lv-p-search" type="search" placeholder="Song name or link" autocomplete="off" maxlength="300" />
+									<button type="submit" class="key key-primary key-small">Search</button>
+								</form>
+								<label id="lv-p-channel-row" class="lv-autoplay" hidden>
+									<span>Join this voice channel</span>
+									<select id="lv-p-channel" class="lv-select"></select>
+								</label>
+								<ul id="lv-p-results" class="lv-list" aria-live="polite"></ul>
+							</section>
+							<section class="lv-p-card" aria-labelledby="lv-p-queue-h">
+								<div class="well-head">
+									<h3 id="lv-p-queue-h">Up next</h3>
+									<span class="lv-p-tools">
+										<button type="button" id="lv-p-dedupe" class="key key-quiet key-small">Remove duplicates</button>
+										<button type="button" id="lv-p-clear" class="key key-quiet key-small">Clear</button>
+									</span>
+								</div>
+								<ol id="lv-p-queue" class="lv-list"></ol>
+							</section>
+						</div>
+						<div class="lv-p-side">
+							<section class="lv-p-card" aria-labelledby="lv-p-members-h">
+								<h3 id="lv-p-members-h">In voice</h3>
+								<form id="lv-p-move" class="lv-move" hidden>
+									<label class="visually-hidden" for="lv-p-move-to">Move the bot to</label>
+									<select id="lv-p-move-to" class="lv-select"></select>
+									<button type="submit" class="key key-quiet key-small">Move bot</button>
+								</form>
+								<ul id="lv-p-members" class="lv-list"></ul>
+							</section>
+							<section class="lv-p-card" aria-labelledby="lv-p-effects-h">
+								<h3 id="lv-p-effects-h">Effects</h3>
+								<div id="lv-p-effects" class="lv-chips"></div>
+							</section>
+							<section class="lv-p-card" aria-labelledby="lv-p-actions-h">
+								<h3 id="lv-p-actions-h">Quick actions</h3>
+								<div id="lv-p-actions" class="lv-p-actions"></div>
+							</section>
+						</div>
+					</div>
+				</dialog>
+
+				<dialog id="lv-pick" class="lv-pick" aria-labelledby="lv-pick-h">
+					<div class="well-head">
+						<h2 id="lv-pick-h">Add to which server?</h2>
+						<button type="button" id="lv-pick-close" class="key key-quiet key-small">Cancel</button>
+					</div>
+					<p id="lv-pick-song" class="lv-sub"></p>
+					<ul id="lv-pick-list" class="lv-list lv-pick-list"></ul>
+					<div id="lv-pick-channels" hidden>
+						<h3 id="lv-pick-channels-h">Which voice channel?</h3>
+						<ul id="lv-pick-channel-list" class="lv-pick-channels"></ul>
+					</div>
+				</dialog>
+
+				<!-- Overview -->
+				<section id="view-overview" class="view" hidden>
+					<header class="page-head">
+						<h1>Right now</h1>
+						<p id="ov-lede" class="lede"></p>
+					</header>
+					<div id="ov-tiles" class="tiles"></div>
+					<div class="owner-grid">
+						<section class="well glass" aria-labelledby="ov-chart-h">
+							<div class="well-head">
+								<h2 id="ov-chart-h">Songs played, last 24 hours</h2>
+							</div>
+							<div id="ov-chart" class="chart"></div>
+						</section>
+						<section class="well glass" aria-labelledby="ov-nodes-h">
+							<h2 id="ov-nodes-h">Lavalink</h2>
+							<ul id="ov-nodes" class="node-list"></ul>
+						</section>
+					</div>
+					<section class="well glass" aria-labelledby="ov-health-h">
+						<div class="well-head">
+							<h2 id="ov-health-h">Health, last 24 hours</h2>
+							<div class="health-ranges" role="group" aria-label="Health time range">
+								<button type="button" class="lv-chip" data-health-range="24h" aria-pressed="true">24 hours</button>
+								<button type="button" class="lv-chip" data-health-range="7d" aria-pressed="false">7 days</button>
+								<button type="button" class="lv-chip" data-health-range="30d" aria-pressed="false">30 days</button>
+							</div>
+							<button type="button" class="key key-quiet key-small" data-table-toggle="ov-health">Show table</button>
+						</div>
+						<p id="ov-health-note" class="muted small"></p>
+						<div id="ov-health" class="health-grid"></div>
+					</section>
+					<section class="well glass" aria-labelledby="ov-np-h">
+						<div class="well-head">
+							<h2 id="ov-np-h">Playing now</h2>
+							<p id="ov-np-meta" class="muted small"></p>
+						</div>
+						<ul id="ov-now" class="np-grid"></ul>
+					</section>
+				</section>
+
+				<!-- Analytics -->
+				<section id="view-analytics" class="view" hidden>
+					<header class="page-head">
+						<h1>Analytics</h1>
+					</header>
+					<div class="filter-row" role="group" aria-label="Time range" data-range-group></div>
+					<div id="an-tiles" class="tiles"></div>
+					<section class="well glass" aria-labelledby="an-time-h">
+						<div class="well-head">
+							<h2 id="an-time-h">Songs played</h2>
+							<button type="button" class="key key-quiet key-small" data-table-toggle="an-time">Show table</button>
+						</div>
+						<div id="an-time" class="chart"></div>
+					</section>
+					<div class="owner-grid">
+						<section class="well glass" aria-labelledby="an-hour-h">
+							<div class="well-head">
+								<h2 id="an-hour-h">Busiest hours</h2>
+								<button type="button" class="key key-quiet key-small" data-table-toggle="an-hour">Show table</button>
+							</div>
+							<div id="an-hour" class="chart"></div>
+						</section>
+						<section class="well glass" aria-labelledby="an-src-h">
+							<h2 id="an-src-h">Where songs come from</h2>
+							<ol id="an-sources" class="rank"></ol>
+						</section>
+					</div>
+				</section>
+
+				<!-- Leaderboards -->
+				<section id="view-leaderboards" class="view" hidden>
+					<header class="page-head">
+						<h1>Leaderboards</h1>
+					</header>
+					<div class="filter-row" role="group" aria-label="Time range" data-range-group></div>
+					<div class="board-grid">
+						<section class="well glass"><h2>Top songs</h2><ol id="lb-tracks" class="board"></ol></section>
+						<section class="well glass"><h2>Top artists</h2><ol id="lb-artists" class="board"></ol></section>
+						<section class="well glass"><h2>Top servers</h2><ol id="lb-servers" class="board"></ol></section>
+						<section class="well glass"><h2>Top listeners</h2><ol id="lb-users" class="board"></ol></section>
+						<section class="well glass"><h2>Top commands</h2><ol id="lb-commands" class="board"></ol></section>
+					</div>
+				</section>
+
+				<!-- Servers -->
+				<section id="view-servers" class="view" hidden>
+					<header class="page-head">
+						<h1>Servers</h1>
+						<p id="sv-lede" class="lede"></p>
+					</header>
+					<div class="filter-row">
+						<label for="sv-search" class="visually-hidden">Search servers</label>
+						<input id="sv-search" type="search" placeholder="Search by name or ID" autocomplete="off" />
+						<div class="range-inline" role="group" aria-label="Plays in" data-range-group></div>
+					</div>
+					<section class="well glass table-well">
+						<table class="data-table">
+							<thead>
+								<tr>
+									<th scope="col">Server</th>
+									<th scope="col" class="num">Members</th>
+									<th scope="col" class="num">Listening</th>
+									<th scope="col" class="num">Plays</th>
+									<th scope="col">Plan</th>
+									<th scope="col">Joined</th>
+									<th scope="col"><span class="visually-hidden">Actions</span></th>
+								</tr>
+							</thead>
+							<tbody id="sv-rows"></tbody>
+						</table>
+					</section>
+				</section>
+
+				<!-- Users -->
+				<section id="view-users" class="view" hidden>
+					<header class="page-head">
+						<h1>Users</h1>
+					</header>
+					<form id="user-form" class="search glass search-bar">
+						<label for="user-id" class="visually-hidden">Discord user ID</label>
+						<input id="user-id" inputmode="numeric" placeholder="Discord user ID, e.g. 123456789012345678" autocomplete="off" required />
+						<button type="submit" class="key key-primary">Look up</button>
+					</form>
+					<div id="user-card"></div>
+				</section>
+
+				<!-- Blocked -->
+				<section id="view-blocked" class="view" hidden>
+					<header class="page-head">
+						<h1 tabindex="-1">Blocked</h1>
+						<p class="lede">People and servers that can't use the bot. A blocked server that adds the bot back is left again. Temporary blocks lift on their own.</p>
+					</header>
+					<form id="block-form" class="search glass search-bar bl-form">
+						<label for="block-kind" class="visually-hidden">Block a person or a server</label>
+						<select id="block-kind" class="lv-select">
+							<option value="user">Person</option>
+							<option value="guild">Server</option>
+						</select>
+						<label for="block-id" class="visually-hidden">Discord ID</label>
+						<input id="block-id" inputmode="numeric" placeholder="Discord ID to block" autocomplete="off" required />
+						<button type="submit" class="key key-primary">Block…</button>
+					</form>
+					<div class="bl-bar">
+						<div class="bl-tabs lv-tabs" role="tablist" aria-label="Blocked">
+							<button type="button" role="tab" id="bl-tab-user" aria-controls="bl-list" aria-selected="true" data-bl-tab="user">People</button>
+							<button type="button" role="tab" id="bl-tab-guild" aria-controls="bl-list" aria-selected="false" tabindex="-1" data-bl-tab="guild">Servers</button>
+						</div>
+						<label class="bl-all"><input type="checkbox" id="bl-all" /> Select all</label>
+						<label for="bl-search" class="visually-hidden">Search blocks</label>
+						<input id="bl-search" type="search" class="lv-input bl-search" placeholder="Search by name, ID, reason or note" autocomplete="off" />
+					</div>
+					<div id="bl-bulk" class="lv-bulk glass" role="region" aria-label="Selected blocks" hidden>
+						<span id="bl-count" aria-live="polite">0 selected</span>
+						<button type="button" id="bl-bulk-unblock" class="key key-small">Unblock</button>
+						<label for="bl-bulk-length" class="visually-hidden">New length</label>
+						<select id="bl-bulk-length" class="lv-select"><option value="1h">1 hour</option><option value="1d">1 day</option><option value="7d">7 days</option><option value="30d">30 days</option><option value="forever">Until removed</option></select>
+						<button type="button" id="bl-bulk-set" class="key key-quiet key-small">Set length</button>
+						<button type="button" id="bl-bulk-clear" class="key key-quiet key-small">Clear selection</button>
+					</div>
+					<ul id="bl-list" class="bl-list" role="tabpanel" aria-labelledby="bl-tab-user"></ul>
+				</section>
+
+				<!-- Premium -->
+				<section id="view-premium" class="view" hidden>
+					<header class="page-head">
+						<h1>Premium</h1>
+						<p class="lede">Server Premium unlocks 24/7, autoplay and bigger limits in one server. Personal Premium follows a person into every server: unlimited playlists and the web player.</p>
+					</header>
+					<div class="admin-grid">
+						<section class="well glass" aria-labelledby="codes-h">
+							<h2 id="codes-h">Make codes</h2>
+							<form id="codes-form" class="inline-form">
+								<label for="codes-kind">For</label>
+								<select id="codes-kind">
+									<option value="guild">A server</option>
+									<option value="user">A person</option>
+								</select>
+								<label for="codes-count">How many</label>
+								<input id="codes-count" type="number" min="1" max="50" value="1" required />
+								<label for="codes-days">Length</label>
+								<select id="codes-days">
+									<option value="7">7 days</option>
+									<option value="30" selected>30 days</option>
+									<option value="90">90 days</option>
+									<option value="365">1 year</option>
+									<option value="forever">Forever</option>
+								</select>
+								<button type="submit" class="key key-primary">Make codes</button>
+							</form>
+							<div class="filter-row filter-row-tight" role="group" aria-label="Show codes">
+								<button type="button" class="chip" data-codes="unused" aria-pressed="true">Unused</button>
+								<button type="button" class="chip" data-codes="used" aria-pressed="false">Used</button>
+							</div>
+							<ul id="code-list" class="code-list"></ul>
+						</section>
+						<div>
+							<section class="well glass" aria-labelledby="grant-h">
+								<h2 id="grant-h">Give Premium</h2>
+								<form id="grant-form" class="inline-form">
+									<label for="grant-kind">To</label>
+									<select id="grant-kind">
+										<option value="guild">A server</option>
+										<option value="user">A person</option>
+									</select>
+									<label for="grant-id">ID</label>
+									<input id="grant-id" inputmode="numeric" required />
+									<label for="grant-days">Length</label>
+									<select id="grant-days">
+										<option value="30">30 days</option>
+										<option value="90">90 days</option>
+										<option value="365">1 year</option>
+										<option value="forever">Forever</option>
+									</select>
+									<button type="submit" class="key">Give Premium</button>
+								</form>
+							</section>
+							<section class="well glass" aria-labelledby="pg-h">
+								<h2 id="pg-h">Premium servers</h2>
+								<ul id="pg-list" class="code-list"></ul>
+							</section>
+							<section class="well glass" aria-labelledby="pu-h">
+								<h2 id="pu-h">Premium people</h2>
+								<ul id="pu-list" class="code-list"></ul>
+							</section>
+						</div>
+					</div>
+				</section>
+
+				<!-- Bot control -->
+				<section id="view-bot" class="view" hidden>
+					<header class="page-head">
+						<h1>Bot control</h1>
+					</header>
+					<div class="admin-grid">
+						<section class="well glass" aria-labelledby="presence-h">
+							<h2 id="presence-h">Status</h2>
+							<form id="presence-form" class="inline-form">
+								<label for="presence-status">Status</label>
+								<select id="presence-status">
+									<option value="online">Online</option>
+									<option value="idle">Idle</option>
+									<option value="dnd">Do not disturb</option>
+									<option value="invisible">Invisible</option>
+								</select>
+								<label for="presence-type">Activity</label>
+								<select id="presence-type">
+									<option value="2">Listening to</option>
+									<option value="0">Playing</option>
+									<option value="3">Watching</option>
+									<option value="5">Competing in</option>
+								</select>
+								<label for="presence-text">Text</label>
+								<input id="presence-text" maxlength="120" placeholder="/play to start the music" />
+								<div class="form-actions">
+									<button type="submit" class="key key-primary">Update status</button>
+									<button type="button" id="presence-reset" class="key key-quiet">Use .env default</button>
+								</div>
+							</form>
+						</section>
+						<section class="well glass" aria-labelledby="maint-h">
+							<h2 id="maint-h">Maintenance mode</h2>
+							<form id="maint-form">
+								<label class="switch">
+									<input id="maint-on" type="checkbox" />
+									<span>Pause all commands for everyone except owners</span>
+								</label>
+								<label for="maint-message" class="rack-label">Message people see</label>
+								<input id="maint-message" maxlength="300" />
+								<div class="form-actions">
+									<button type="submit" class="key key-primary">Save</button>
+								</div>
+							</form>
+						</section>
+						<section class="well glass" aria-labelledby="announce-h">
+							<h2 id="announce-h">Announcement</h2>
+							<p class="muted small">Sent to every server: its music room, song request or no-prefix channel, or else the first channel the bot can write in.</p>
+							<form id="announce-form" class="stack-form">
+								<label for="announce-title">Title</label>
+								<input id="announce-title" maxlength="100" placeholder="Announcement" />
+								<label for="announce-message">Message</label>
+								<textarea id="announce-message" rows="3" maxlength="1500" required></textarea>
+								<div class="form-actions">
+									<button type="submit" class="key key-primary">Send to playing servers</button>
+								</div>
+							</form>
+						</section>
+						<section class="well glass danger-zone" aria-labelledby="danger-h">
+							<h2 id="danger-h">Emergency</h2>
+							<p class="muted small">Stops the music and leaves voice in every server. Queues are cleared.</p>
+							<button type="button" id="stop-all" class="key key-danger">Stop every player</button>
+						</section>
+					</div>
+					<section class="well glass" aria-labelledby="cmd-h">
+						<div class="well-head">
+							<h2 id="cmd-h">Commands</h2>
+							<p id="cmd-meta" class="muted small"></p>
+							<button type="button" id="cmd-save" class="key key-primary key-small">Save command changes</button>
+						</div>
+						<div id="cmd-groups" class="cmd-groups"></div>
+					</section>
+				</section>
+
+				<!-- System -->
+				<section id="view-notices" class="view" hidden>
+					<header class="page-head">
+						<h1 tabindex="-1">Status notices</h1>
+						<p class="muted">Tell people when the bot will be down and why. Notices show on the <a href="/status" target="_blank" rel="noopener">status page</a>, as a banner on the dashboard, and in the footer of the bot's replies in Discord from two days before they start until they end.</p>
+					</header>
+					<div class="admin-grid">
+						<section class="well glass" aria-labelledby="notice-form-h">
+							<h2 id="notice-form-h">New notice</h2>
+							<form id="notice-form" class="stack-form">
+								<div class="notice-row">
+									<span>
+										<label for="notice-kind">Type</label>
+										<select id="notice-kind">
+											<option value="maintenance">Planned maintenance</option>
+											<option value="incident">Known issue</option>
+											<option value="info">News</option>
+										</select>
+									</span>
+									<span>
+										<label for="notice-impact">Effect</label>
+										<select id="notice-impact">
+											<option value="down">The bot will be down</option>
+											<option value="partial">Some features won't work</option>
+											<option value="none">No downtime</option>
+										</select>
+									</span>
+								</div>
+								<label for="notice-title">Title</label>
+								<input id="notice-title" maxlength="100" required placeholder="Moving to new servers" />
+								<label for="notice-message">Reason and details</label>
+								<textarea id="notice-message" rows="3" maxlength="600" required placeholder="We're moving the bot to faster servers. Music stops for about an hour."></textarea>
+								<div class="notice-row">
+									<span>
+										<label for="notice-start">Starts</label>
+										<input id="notice-start" type="datetime-local" required />
+									</span>
+									<span>
+										<label for="notice-end">Ends (optional)</label>
+										<input id="notice-end" type="datetime-local" />
+									</span>
+								</div>
+								<p class="muted small">Times are in your time zone (<span id="notice-tz"></span>). Everyone sees them in their own. Leave the end empty to end the notice yourself.</p>
+								<fieldset class="notice-parts">
+									<legend>Affected</legend>
+									<label class="check"><input type="checkbox" name="notice-part" value="bot" checked /> Bot commands</label>
+									<label class="check"><input type="checkbox" name="notice-part" value="music" checked /> Music playback</label>
+									<label class="check"><input type="checkbox" name="notice-part" value="dashboard" /> Dashboard</label>
+									<label class="check"><input type="checkbox" name="notice-part" value="website" /> Website</label>
+								</fieldset>
+								<label class="check"><input type="checkbox" id="notice-alert" /> Also send it to the music channel of servers playing now</label>
+								<div class="form-actions">
+									<button type="submit" id="notice-submit" class="key key-primary">Post notice</button>
+									<button type="button" id="notice-cancel" class="key key-quiet" hidden>Cancel editing</button>
+								</div>
+							</form>
+						</section>
+						<section class="well glass" aria-labelledby="notice-list-h">
+							<h2 id="notice-list-h">All notices</h2>
+							<ul id="notice-list" class="notice-list"></ul>
+						</section>
+					</div>
+				</section>
+
+				<section id="view-system" class="view" hidden>
+					<header class="page-head">
+						<h1>Shards and Lavalink</h1>
+						<p id="sys-lede" class="lede"></p>
+					</header>
+					<section class="well glass table-well" aria-labelledby="shards-h">
+						<div class="well-head">
+							<h2 id="shards-h">Shards</h2>
+							<button type="button" id="restart-all" class="key key-quiet key-small">Restart all shards</button>
+						</div>
+						<table class="data-table">
+							<thead>
+								<tr>
+									<th scope="col">Shard</th>
+									<th scope="col">State</th>
+									<th scope="col" class="num">Ping</th>
+									<th scope="col" class="num">Servers</th>
+									<th scope="col" class="num">Players</th>
+									<th scope="col" class="num">Memory</th>
+									<th scope="col"><span class="visually-hidden">Actions</span></th>
+								</tr>
+							</thead>
+							<tbody id="shard-rows"></tbody>
+						</table>
+					</section>
+					<section class="well glass" aria-labelledby="nodes-h">
+						<h2 id="nodes-h">Lavalink nodes</h2>
+						<ul id="node-cards" class="node-list"></ul>
+					</section>
+					<section class="well glass" aria-labelledby="addnode-h">
+						<h2 id="addnode-h">Add a node</h2>
+						<p class="muted small">Saved in the bot's database and added on every shard, also after restarts. Nodes from .env stay as they are.</p>
+						<form id="node-form" class="inline-form inline-form-wide">
+							<label for="node-id">Name</label>
+							<input id="node-id" maxlength="40" required placeholder="Backup node" />
+							<label for="node-host">Host</label>
+							<input id="node-host" maxlength="255" required placeholder="lavalink.example.com" />
+							<label for="node-port">Port</label>
+							<input id="node-port" type="number" min="1" max="65535" value="2333" required />
+							<label for="node-pass">Password</label>
+							<input id="node-pass" type="password" maxlength="200" required autocomplete="off" />
+							<label class="switch inline-switch"><input id="node-secure" type="checkbox" /><span>Uses SSL (wss)</span></label>
+							<button type="submit" class="key">Add node</button>
+						</form>
+					</section>
+				</section>
+
+				<!-- Logs -->
+				<section id="view-logs" class="view" hidden>
+					<header class="page-head">
+						<h1>Live log</h1>
+						<p class="lede">The manager and every shard, as it happens. Debug lines aren't kept.</p>
+					</header>
+					<div class="filter-row">
+						<label for="log-level" class="visually-hidden">Level</label>
+						<select id="log-level" class="select-auto">
+							<option value="all">All levels</option>
+							<option value="error">Errors</option>
+							<option value="warn">Warnings</option>
+							<option value="info">Info</option>
+							<option value="success">Success</option>
+						</select>
+						<button type="button" id="log-pause" class="key key-small" aria-pressed="false">Pause</button>
+						<button type="button" id="log-copy" class="key key-quiet key-small">Copy shown lines</button>
+					</div>
+					<div id="log-box" class="log-box glass" tabindex="0" aria-live="off"></div>
+				</section>
+
+				<!-- Audit -->
+				<section id="view-audit" class="view" hidden>
+					<header class="page-head">
+						<h1>Audit log</h1>
+						<p class="lede">Every change made from the dashboard, newest first.</p>
+					</header>
+					<section class="well glass table-well">
+						<table class="data-table">
+							<thead>
+								<tr>
+									<th scope="col">When</th>
+									<th scope="col">Who</th>
+									<th scope="col">What</th>
+									<th scope="col">Target</th>
+									<th scope="col">Details</th>
+								</tr>
+							</thead>
+							<tbody id="audit-rows"></tbody>
+						</table>
+					</section>
+				</section>
+
+				<!-- Sessions -->
+				<section id="view-sessions" class="view" hidden>
+					<header class="page-head">
+						<h1>Sessions</h1>
+						<p class="lede">Everyone signed in to the dashboard. Signing someone out ends their session at once.</p>
+					</header>
+					<ul id="session-list" class="session-list"></ul>
+				</section>
+			</main>
+		</div>
+		<dialog id="block-ask" class="lv-pick" aria-labelledby="block-ask-h">
+			<form id="block-ask-form" class="stack-form">
+				<h2 id="block-ask-h">Block</h2>
+				<p id="block-ask-sub" class="lv-sub"></p>
+				<label for="block-ask-length">How long</label>
+				<select id="block-ask-length" class="lv-select"><option value="1h">1 hour</option><option value="1d">1 day</option><option value="7d">7 days</option><option value="30d">30 days</option><option value="forever">Until removed</option></select>
+				<label for="block-ask-reason">Reason</label>
+				<input id="block-ask-reason" maxlength="200" placeholder="Optional, only bot owners see it" />
+				<div class="lv-p-actions">
+					<button type="submit" id="block-ask-go" class="key key-primary">Block</button>
+					<button type="submit" id="block-ask-leave" class="key key-quiet lv-block">Block and leave</button>
+					<button type="button" id="block-ask-cancel" class="key key-quiet">Cancel</button>
+				</div>
+			</form>
+		</dialog>
+
+		<div id="chart-tip" class="chart-tip" role="tooltip" hidden></div>
+		<div id="toast" class="toast" role="status" aria-live="polite"></div>
+	</body>
+</html>

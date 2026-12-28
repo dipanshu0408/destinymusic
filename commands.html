@@ -1,0 +1,44 @@
+<!doctype html>
+<html data-site="proxy" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<title>Destiny Music commands</title>
+		<meta name="description" content="Every Destiny Music command for Discord: music, filters, playlists, settings and info, with examples." />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#160f24" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+		/>
+		<link rel="stylesheet" href="/site.css" />
+		<script type="module" src="/commands.js"></script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the content</a>
+		<header id="site-header" class="masthead">
+			<a class="brand" href="/welcome"><img src="/logo.svg" alt="" width="32" height="32" /><span>Destiny Music</span></a>
+		</header>
+
+		<main id="main" class="page">
+			<section class="page-hero" aria-labelledby="commands-title">
+				<h1 id="commands-title">Commands</h1>
+				<p>Every command Destiny knows. Type them as slash commands in Discord, like <code>/play</code>, or with your server's prefix.</p>
+			</section>
+
+			<div class="cmd-tools">
+				<label class="sr-only" for="cmd-search">Search commands</label>
+				<input id="cmd-search" class="cmd-search" type="search" placeholder="Search commands, like lyrics or volume" autocomplete="off" />
+				<div id="cmd-cats" class="cmd-cats" role="group" aria-label="Show a category"></div>
+			</div>
+			<p id="cmd-count" class="hint" role="status"></p>
+			<div id="cmd-groups"></div>
+		</main>
+
+		<footer id="site-footer" class="footer"></footer>
+	</body>
+</html>

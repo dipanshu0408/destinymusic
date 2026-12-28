@@ -1,0 +1,76 @@
+<!doctype html>
+<html data-site="proxy" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<title>Destiny Music status</title>
+		<meta name="description" content="Is Destiny Music working? Live status of the bot and its music servers, with 90 days of uptime history." />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#160f24" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+		/>
+		<link rel="stylesheet" href="/site.css" />
+		<script type="module" src="/status.js"></script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the content</a>
+		<header id="site-header" class="masthead">
+			<a class="brand" href="/welcome"><img src="/logo.svg" alt="" width="32" height="32" /><span>Destiny Music</span></a>
+		</header>
+
+		<main id="main" class="page">
+			<section class="page-hero" aria-labelledby="status-title">
+				<h1 id="status-title">Destiny Music status</h1>
+				<div id="status-banner" class="status-banner" data-state="loading" role="status">
+					<span class="status-icon" aria-hidden="true"></span>
+					<span id="status-text">Checking the bot…</span>
+				</div>
+				<p id="status-sub" class="status-sub"></p>
+			</section>
+
+			<section id="notices-section" aria-labelledby="notices-title" hidden>
+				<h2 id="notices-title">Notices from Team Destiny</h2>
+				<p class="section-lede">Planned maintenance and known issues, with times in your time zone.</p>
+				<ul id="notices" class="notices"></ul>
+			</section>
+
+			<section aria-labelledby="now-title">
+				<h2 id="now-title">Right now</h2>
+				<ul id="components" class="components"></ul>
+			</section>
+
+			<section aria-labelledby="history-title">
+				<h2 id="history-title">Uptime, last 90 days</h2>
+				<p class="section-lede">Each bar is one day (UTC). Hover or focus a bar for its numbers. Time when the bot was off counts as down.</p>
+				<div id="uptime-bot" class="uptime"></div>
+				<div id="uptime-music" class="uptime"></div>
+				<ul class="legend" aria-label="What the colours mean">
+					<li><span class="swatch" data-level="good"></span>99.5% or more up</li>
+					<li><span class="swatch" data-level="warn"></span>95% to 99.5%</li>
+					<li><span class="swatch" data-level="bad"></span>Under 95%</li>
+					<li><span class="swatch"></span>Not tracked yet</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="incidents-title">
+				<h2 id="incidents-title">Recent incidents</h2>
+				<p class="section-lede">Outages of two minutes or more in the last 14 days, found automatically.</p>
+				<ul id="incidents" class="incidents"></ul>
+				<details id="past-notices" class="past-notices" hidden>
+					<summary>Past notices</summary>
+					<ul id="past-notice-list" class="notices"></ul>
+				</details>
+			</section>
+
+			<p id="status-updated" class="hint"></p>
+		</main>
+
+		<footer id="site-footer" class="footer"></footer>
+	</body>
+</html>

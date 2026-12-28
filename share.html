@@ -1,0 +1,74 @@
+<!doctype html>
+<html data-site="proxy" lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="dark" />
+		<title>Shared playlist · Destiny Music</title>
+		<meta name="description" content="A playlist shared with Destiny Music. Play it in your Discord server or copy it to your playlists." />
+		<meta name="robots" content="noindex" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#160f24" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap"
+		/>
+		<link rel="stylesheet" href="/site.css" />
+		<script type="module" src="/share.js"></script>
+	</head>
+	<body>
+		<a class="skip" href="#main">Skip to the content</a>
+		<header id="site-header" class="masthead">
+			<a class="brand" href="/welcome"><img src="/logo.svg" alt="" width="32" height="32" /><span>Destiny Music</span></a>
+		</header>
+
+		<main id="main" class="page">
+			<section class="page-hero share-hero" aria-labelledby="share-title">
+				<div id="share-covers" class="share-covers" aria-hidden="true"></div>
+				<div>
+					<p class="share-kicker">Shared playlist</p>
+					<h1 id="share-title">Loading the playlist…</h1>
+					<p id="share-sub" class="section-lede"></p>
+				</div>
+			</section>
+
+			<section id="share-actions" class="share-actions" aria-label="Play or copy" hidden>
+				<div id="share-play" class="share-card">
+					<h2>Play it in your server</h2>
+					<div id="share-signed-in" hidden>
+						<label for="share-guild">Server</label>
+						<div class="demo-row">
+							<select id="share-guild"></select>
+							<button type="button" id="share-go" class="btn btn-amber">Play in this server</button>
+						</div>
+						<p class="hint">Join a voice channel in that server first.</p>
+					</div>
+					<div id="share-signed-out" hidden>
+						<p>Sign in with Discord, then open this link again to pick one of your servers.</p>
+						<a id="share-login" class="btn btn-amber" href="/auth/discord">Sign in with Discord</a>
+					</div>
+					<p id="share-result" class="hint" role="status"></p>
+				</div>
+				<div class="share-card">
+					<h2>Copy it to your playlists</h2>
+					<p>In any server with Destiny Music, type:</p>
+					<div class="demo-row">
+						<input id="share-command" readonly aria-label="Command to copy the playlist" />
+						<button type="button" id="share-copy" class="btn btn-glass">Copy</button>
+					</div>
+				</div>
+			</section>
+
+			<section id="share-list" aria-labelledby="share-songs-title" hidden>
+				<h2 id="share-songs-title">Songs</h2>
+				<ol id="share-songs" class="share-songs"></ol>
+				<p id="share-more" class="hint" hidden></p>
+			</section>
+		</main>
+
+		<footer id="site-footer" class="footer"></footer>
+	</body>
+</html>
